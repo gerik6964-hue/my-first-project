@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tidy - Ultimate Bank & Crypto 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #dcdce2; 
+            color: #000000;
+            overflow-x: hidden;
+            height: 600vh; 
+            transition: background-color 0.8s ease, color 0.8s ease;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            background: rgba(220, 220, 222, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo { font-weight: 700; font-size: 22px; letter-spacing: 1px; }
+        .tagline { font-size: 11px; color: #777; text-transform: uppercase; letter-spacing: 1px; border-left: 1px solid #ccc; padding-left: 15px; }
+        nav { display: flex; gap: 30px; font-size: 14px; font-weight: 500; }
+        .btn-get-in-touch { background: #000; color: #fff; padding: 10px 20px; border-radius: 20px; text-decoration: none; font-size: 13px; font-weight: 500; }
+
+        .bg-glow-core {
+            position: fixed;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.2) 0%, rgba(157, 78, 221, 0.05) 40%, rgba(0,0,0,0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            filter: blur(60px);
+            opacity: 0;
+            z-index: 1;
+            pointer-events: none;
+            transition: opacity 1s, transform 1s;
+        }
+
+        .wave-wrapper {
+            position: fixed;
+            top: 25%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            perspective: 1000px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .wave-plate {
+            width: 18px;
+            height: 160px;
+            border-radius: 8px;
+            transform-style: preserve-3d;
+            background: linear-gradient(to bottom, #7b2cbf, #e0aaff, #3a0ca3, #f72585, #4cc9f0);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .hero-container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero-container h1 {
+            font-size: 32px;
+            font-weight: 400;
+            text-align: center;
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+
+        .btn-purple {
+            background: #9d4edd;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            box-shadow: 0 10px 25px rgba(157, 78, 221, 0.3);
+        }
+
+        .app-section {
+            height: 180vh;
+            position: relative;
+            z-index: 10;
+        }
+
+        .app-trigger {
+            position: sticky;
+            top: 12vh;
+            width: 100%;
+            height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 2000px;
+        }
+
+        .blueprint-grid {
+            position: absolute;
+            width: 850px;
+            height: 550px;
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+            background-size: 30px 30px;
+            border: 2px dashed rgba(0,0,0,0.1);
+            transform: rotateX(55deg) rotateZ(-35deg) translateZ(-50px);
+            opacity: 0;
+        }
+
+        .parallax-wrap {
+            transform-style: preserve-3d;
+            transition: transform 0.2s ease-out;
+        }
+
+        .app-screen {
+            width: 950px;
+            height: 590px;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 50px 120px rgba(0,0,0,0.1);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+            transform: rotateX(55deg) rotateZ(-35deg) translateZ(-200px) scale(0.7);
+            opacity: 0;
+            transform-style: preserve-3d;
+            transition: background 0.5s, box-shadow 0.5s;
+        }
+
+        .app-header-mock {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 18px;
+            transform: translateZ(20px);
+        }
+
+        .app-title { font-weight: 700; font-size: 24px; }
+
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+
+        .bank-card {
+            border-radius: 20px;
+            padding: 26px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 260px;
+            opacity: 0;
+            transform: translateZ(400px) translateY(-100px) rotateX(-30deg);
+            transform-style: preserve-3d;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+            border: 1px solid rgba(255,255,255,0);
+        }
+
+        .bank-card.c1 { background: linear-gradient(135deg, #1f1c2c, #928dab); }
+        .bank-card.c2 { background: linear-gradient(135deg, #f7971e, #ffd200); color: #222; }
+        .bank-card.c3 { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); }
+
+        .card-system {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transform: translateZ(25px);
+        }
+
+        .card-type { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; opacity: 0.8; }
+        .card-chip { width: 38px; height: 28px; background: linear-gradient(135deg, #e0e0e0, #959595); border-radius: 6px; transform: translateZ(40px); box-shadow: inset 0 0 5px rgba(0,0,0,0.2); }
+        .bank-card.c2 .card-chip { background: linear-gradient(135deg, #444, #111); }
+        .card-mid-number { font-size: 20px; font-weight: 500; letter-spacing: 3px; transform: translateZ(60px); text-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .card-holder-info { display: flex; justify-content: space-between; align-items: flex-end; transform: translateZ(30px); }
+        .holder-name { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; }
+        .card-date { font-size: 12px; opacity: 0.8; }
+
+        .analytics-section {
+            height: 120vh;
+            position: relative;
+            z-index: 15;
+            display: flex;
+            justify-content: center;
+        }
+
+        .analytics-container {
+            position: sticky;
+            top: 22vh;
+            width: 100%;
+            max-width: 950px;
+            height: 550px;
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(80px);
+        }
+
+        .analytics-text { flex: 1; }
+        .balance-counter { font-size: 54px; font-weight: 700; margin-bottom: 10px; font-variant-numeric: tabular-nums; background: linear-gradient(45deg, #ffffff, #888); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .analytics-text h2 { font-size: 32px; font-weight: 600; margin-bottom: 15px; line-height: 1.3; color: #00f0ff; }
+        .analytics-text p { font-size: 15px; color: #aaa; line-height: 1.6; }
+
+        .analytics-chart-mock {
+            flex: 1;
+            height: 360px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 24px;
+            padding: 35px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 18px;
+            position: relative;
+            backdrop-filter: blur(15px);
+        }
+
+        .chart-bar { width: 100%; background: linear-gradient(to top, #00f0ff, #9d4edd); border-radius: 10px; height: 0%; box-shadow: 0 0 25px rgba(0, 240, 255, 0.25); }
+
+
+
+        .crypto-section {
+            height: 150vh;
+            position: relative;
+            z-index: 18;
+            display: flex;
+            justify-content: center;
+            padding-top: 10vh;
+        }
+
+        .crypto-feed-container {
+            position: sticky;
+            top: 15vh;
+            width: 100%;
+            max-width: 950px;
+            background: rgba(20, 20, 25, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 28px;
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            opacity: 0;
+            transform: translateY(100px);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.4);
+        }
+
+        .crypto-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 20px;
+        }
+
+        .crypto-header h3 {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #ff3366;
+            font-weight: 700;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #ff3366;
+            border-radius: 50%;
+            animation: pulse-red 1.5s infinite;
+        }
+
+        .asset-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .asset-item {
+            display: grid;
+            grid-template-columns: 50px 1fr 120px 150px;
+            align-items: center;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            transition: background 0.3s;
+        }
+
+        .asset-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .asset-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .icon-btc { background: rgba(247, 147, 26, 0.15); color: #F7931A; border: 1px solid rgba(247, 147, 26, 0.3); }
+        .icon-eth { background: rgba(98, 126, 234, 0.15); color: #627EEA; border: 1px solid rgba(98, 126, 234, 0.3); }
+        .icon-sol { background: rgba(0, 240, 255, 0.15); color: #00f0ff; border: 1px solid rgba(0, 240, 255, 0.3); }
+
+        .asset-info h4 { font-size: 16px; font-weight: 600; }
+        .asset-info span { font-size: 12px; color: #777; }
+
+        .asset-price {
+            font-size: 16px;
+            font-weight: 600;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .asset-change {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 5px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .change-up { color: #00f0ff; }
+        .change-down { color: #ff3366; }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(255, 51, 102, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 51, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 51, 102, 0); }
+        }
+
+        .footer-cta {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: #060608;
+            color: white;
+            position: relative;
+            z-index: 20;
+        }
+
+        .footer-cta h2 { font-size: 56px; font-weight: 300; margin-bottom: 30px; }
+        .footer-cta h2 span { font-weight: 700; color: #00f0ff; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow-core" id="coreGlow"></div>
+
+    <header id="siteHeader">
+        <div class="logo-area">
+            <div class="logo">TIDY.</div>
+            <div class="tagline">The modern way to manage<br>assets & smart cards</div>
+        </div>
+        <nav>
+            <div>Cards ↓</div>
+            <div>Security ↓</div>
+            <div>Markets ↓</div>
+        </nav>
+        <a href="#" class="btn-get-in-touch" id="headerBtn">Open Account</a>
+    </header>
+
+    <div class="wave-wrapper" id="waveContainer"></div>
+
+    <section class="hero-container" id="heroText">
+        <h1>Are you ready to take the first step and start your journey today?</h1>
+        <a href="#" class="btn-purple">Get Started</a>
+    </section>
+
+    <section class="app-section">
+        <div class="app-trigger">
+            <div class="blueprint-grid" id="blueprint"></div>
+            
+            <div class="parallax-wrap" id="mouseParallax">
+                <div class="app-screen" id="appScreen">
+                    <div class="app-header-mock">
+                        <div class="app-title" id="appTitleText">Your Cards</div>
+                        <div style="color: #999; font-size: 14px;">Wallets / Digital Assets</div>
+                    </div>
+                    <div class="task-grid">
+                        
+                        <div class="bank-card c1">
+                            <div class="card-system">
+                                <span class="card-type">Platinum Shell</span>
+                                <div class="card-chip"></div>
+                            </div>
+                            <div class="card-mid-number">•••• 4820</div>
+                            <div class="card-holder-info">
+                                <span class="holder-name">Alex Romanov</span>
+                                <span class="card-date">12/29</span>
+                            </div>
+                        </div>
+
+                        <div class="bank-card c2">
+                            <div class="card-system">
+                                <span class="card-type" style="color: #000;">Gold Premium</span>
+                                <div class="card-chip"></div>
+                            </div>
+                            <div class="card-mid-number" style="color: #000;">•••• 8831</div>
+                            <div class="card-holder-info" style="color: #000;">
+                                <span class="holder-name">Alex Romanov</span>
+                                <span class="card-date">05/28</span>
+                            </div>
+                        </div>
+
+                        <div class="bank-card c3">
+                            <div class="card-system">
+                                <span class="card-type">Black Exclusive</span>
+                                <div class="card-chip"></div>
+                            </div>
+                            <div class="card-mid-number">•••• 0092</div>
+                            <div class="card-holder-info">
+                                <span class="holder-name">Alex Romanov</span>
+                                <span class="card-date">09/31</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="analytics-section">
+        <div class="analytics-container" id="analyticsBlock">
+            <div class="analytics-text">
+                <div class="balance-counter" id="totalBalance">$0</div>
+                <h2>Total Available Wealth</h2>
+                <p>Monitor your active balances, dynamic credit lines, and transactional history across multiple accounts globally with instant 3D data compiling.</p>
+            </div>
+            <div class="analytics-chart-mock">
+                <div class="chart-bar" style="--h: 75%;"></div>
+                <div class="chart-bar" style="--h: 40%;"></div>
+                <div class="chart-bar" style="--h: 90%;"></div>
+                <div class="chart-bar" style="--h: 60%;"></div>
+                <div class="chart-bar" style="--h: 85%;"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="crypto-section">
+        <div class="crypto-feed-container" id="cryptoFeed">
+            <div class="crypto-header">
+                <h3>Crypto Portfolio</h3>
+                <div class="live-indicator">
+                    <div class="live-dot"></div>
+                    Live Feed
+                </div>
+            </div>
+
+            <div class="asset-list">
+                
+                <div class="asset-item">
+                    <div class="asset-icon icon-btc">₿</div>
+                    <div class="asset-info">
+                        <h4>Bitcoin</h4>
+                        <span>BTC / USD</span>
+                    </div>
+                    <div class="asset-price" id="btcPrice">$69,420</div>
+                    <div class="asset-change change-up">+2.15% ↑</div>
+                </div>
+
+                <div class="asset-item">
+                    <div class="asset-icon icon-eth">Ξ</div>
+                    <div class="asset-info">
+                        <h4>Ethereum</h4>
+                        <span>ETH / USD</span>
+                    </div>
+                    <div class="asset-price" id="ethPrice">$3,815</div>
+                    <div class="asset-change change-up">+1.88% ↑</div>
+                </div>
+
+                <div class="asset-item">
+                    <div class="asset-icon icon-sol">S</div>
+                    <div class="asset-info">
+                        <h4>Solana</h4>
+                        <span>SOL / USD</span>
+                    </div>
+                    <div class="asset-price" id="solPrice">$162.50</div>
+                    <div class="asset-change change-down">-0.45% ↓</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="footer-cta">
+        <h2>Ready to build <span>faster?</span></h2>
+        <a href="#" class="btn-purple" style="background: #00f0ff; color: #000; font-weight: 700; box-shadow: 0 10px 30px rgba(0,240,255,0.3);">Deploy Tidy Free</a>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        const container = document.getElementById('waveContainer');
+        const totalPlates = 70;
+        for (let i = 0; i < totalPlates; i++) {
+            const plate = document.createElement('div');
+            plate.classList.add('wave-plate');
+            container.appendChild(plate);
+        }
+        const plates = document.querySelectorAll('.wave-plate');
+
+        const introTl = gsap.timeline({
+            scrollTrigger: { trigger: "#heroText", start: "top top", end: "bottom top", scrub: 1 }
+        });
+        plates.forEach((plate, index) => {
+            introTl.to(plate, {
+                z: -300, rotateX: 180, y: Math.sin(index * 0.15) * 120, opacity: 0, duration: 1
+            }, index * 0.005);
+        });
+        introTl.to("#heroText", { opacity: 0, y: -50 }, 0);
+
+        let isFullyAssembled = false;
+        const appTl = gsap.timeline({
+            scrollTrigger: {
+                trigger: ".app-section",
+                start: "top bottom",
+                end: "center center",
+                scrub: 1,
+                onUpdate: (self) => {
+                    isFullyAssembled = (self.progress > 0.95);
+                    if(!isFullyAssembled) {
+                        gsap.to("#mouseParallax", { rotateX: 0, rotateY: 0, duration: 0.5 });
+                    }
+                }
+            }
+        });
+        appTl.to("#blueprint", { opacity: 1, duration: 0.5 });
+        appTl.to("#appScreen", {
+            opacity: 1,
+            transform: "rotateX(0deg) rotateZ(0deg) translateZ(0px) scale(1)",
+            duration: 1.5
+        }, "-=0.3");
+
+        window.addEventListener("mousemove", (e) => {
+            if (!isFullyAssembled) return; 
+
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            const moveX = (e.clientX - width / 2) / (width / 2);
+            const moveY = (e.clientY - height / 2) / (height / 2);
+
+            gsap.to("#mouseParallax", {
+                rotateY: moveX * 14,  
+                rotateX: -moveY * 14, 
+                duration: 0.5,
+                ease: "power2.out"
+            });
+        });
+
+        const cardsTl = gsap.timeline({
+            scrollTrigger: { trigger: ".app-section", start: "center center", end: "bottom bottom", scrub: 1 }
+        });
+        cardsTl.to(".bank-card", {
+            opacity: 1, transform: "translateZ(0px) translateY(0px) rotateX(0deg)", stagger: 0.3, duration: 1.2, ease: "back.out(1.1)"
+        });
+
+        const darkThemeTl = gsap.timeline({
+            scrollTrigger: { trigger: ".analytics-section", start: "top bottom", end: "top center", scrub: 1 }
+        });
+        darkThemeTl.to("body", { backgroundColor: "#060608", color: "#ffffff" }, 0);
+        darkThemeTl.to("#coreGlow", { opacity: 1, transform: "translate(-50%, -50%) scale(1)" }, 0);
+        darkThemeTl.to("#appScreen", { backgroundColor: "rgba(255,255,255,0.03)", boxShadow: "0 50px 120px rgba(0,0,0,0.5)" }, 0);
+        darkThemeTl.to("#appTitleText", { color: "#ffffff" }, 0);
+        darkThemeTl.to(".bank-card", { border: "1px solid rgba(255,255,255,0.1)", boxShadow: "0 25px 50px rgba(0,0,0,0.3)" }, 0);
+        darkThemeTl.to("header", { backgroundColor: "rgba(6,6,8,0.8)", borderBottomColor: "rgba(255,255,255,0.05)" }, 0);
+        darkThemeTl.to("#siteHeader .tagline", { color: "#555" }, 0);
+        darkThemeTl.to("#headerBtn", { backgroundColor: "#ffffff", color: "#000000" }, 0);
+        darkThemeTl.to("#analyticsBlock", { opacity: 1, y: 0, duration: 1 }, "-=0.5");
+
+        let countObj = { val: 0 };
+        const chartTl = gsap.timeline({
+            scrollTrigger: { 
+                trigger: ".analytics-section", 
+                start: "top center", 
+                end: "bottom center", 
+                scrub: 1
+            }
+        });
+
+        chartTl.to(countObj, {
+            val: 84230,
+            duration: 1,
+            onUpdate: function() {
+                document.getElementById("totalBalance").innerHTML = "$" + Math.floor(countObj.val).toLocaleString();
+            }
+        }, 0);
+
+        document.querySelectorAll('.chart-bar').forEach(bar => {
+            const targetHeight = bar.style.getPropertyValue('--h');
+            chartTl.to(bar, { height: targetHeight, duration: 1, ease: "power2.out" }, 0);
+        });
+
+        const cryptoTl = gsap.timeline({
+            scrollTrigger: {
+                trigger: ".crypto-section",
+                start: "top bottom",
+                end: "top center",
+                scrub: 1
+            }
+        });
+
+        cryptoTl.to("#cryptoFeed", { opacity: 1, y: 0, duration: 1 });
+
+        const priceTl = gsap.timeline({
+            scrollTrigger: {
+                trigger: ".crypto-section",
+                start: "top center",
+                end: "bottom center",
+                scrub: 1
+            }
+        });
+
+        priceTl.to("#btcPrice", { 
+            innerText: 69850, 
+            snap: "innerText", 
+            modifiers: { innerText: v => "$"+Math.floor(v).toLocaleString() }
+        }, 0);
+        
+        priceTl.to("#ethPrice", { 
+            innerText: 3860, 
+            snap: "innerText", 
+            modifiers: { innerText: v => "$"+Math.floor(v).toLocaleString() }
+        }, 0);
+
+        priceTl.to("#solPrice", { 
+            innerText: 165.10, 
+            snap: "innerText", 
+            modifiers: { innerText: v => "$"+v.toFixed(2) }
+        }, 0);
+
+    </script>
+</body>
+</html>
